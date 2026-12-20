@@ -9,12 +9,14 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from ..audit import append_audit_decision
 from ..baseline import BaselineThresholds, predict_baseline_windows
 from ..models import SentinelPredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 MODELS_DIR = ARTIFACTS_DIR / "models"
+AUDIT_PATH = ARTIFACTS_DIR / "audit_decisions.jsonl"
 
 
 class WindowRecord(BaseModel):
@@ -156,20 +158,43 @@ def predict_windows_endpoint(req: PredictWindowsRequest) -> list[WindowPredictio
             is_anom_rule = bool(r_row["is_anomaly_rule"])
             triggered_rules = str(r_row["triggered_rules"])
 
-        responses.append(
-            WindowPredictionResponse(
-                identity=str(ml_row["identity"]),
-                window_start=str(ml_row["window_start"]),
-                rf_label=rf_label,
-                rf_confidence=rf_conf,
-                iso_score=iso_score,
-                is_anomaly_iso=is_anom_iso,
-                rule_label=rule_label,
-                rule_score=rule_score,
-                is_anomaly_rule=is_anom_rule,
-                triggered_rules=triggered_rules,
-                soc_priority=_compute_soc_priority(rf_label, rf_conf, is_anom_iso),
-            )
+        item = WindowPredictionResponse(
+            identity=str(ml_row["identity"]),
+            window_start=str(ml_row["window_start"]),
+            rf_label=rf_label,
+            rf_confidence=rf_conf,
+            iso_score=iso_score,
+            is_anomaly_iso=is_anom_iso,
+            rule_label=rule_label,
+            rule_score=rule_score,
+            is_anomaly_rule=is_anom_rule,
+            triggered_rules=triggered_rules,
+            soc_priority=_compute_soc_priority(rf_label, rf_conf, is_anom_iso),
+        )
+        responses.append(item)
+
+        win_req = req.windows[i] if i < len(req.windows) else None
+        payload_dict = {
+            "identity": item.identity,
+            "window_start": item.window_start,
+            "include_baseline": req.include_baseline,
+            "features": win_req.features if win_req is not None else {},
+        }
+        result_dict = {
+            "decision": item.soc_priority,
+            "rf_label": item.rf_label,
+            "rf_confidence": item.rf_confidence,
+            "iso_score": item.iso_score,
+            "is_anomaly_iso": item.is_anomaly_iso,
+            "rule_label": item.rule_label,
+            "triggered_rules": item.triggered_rules,
+            "model_version": "rf+iso_v0.1.0",
+        }
+        append_audit_decision(
+            payload=payload_dict,
+            result=result_dict,
+            source_name="api:/predict/windows",
+            audit_path=AUDIT_PATH,
         )
 
     return responses
