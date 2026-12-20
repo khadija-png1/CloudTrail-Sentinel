@@ -1,0 +1,12 @@
+[
+  "event_count",
+  "sensitive_action_count",
+  "recon_action_count",
+  "error_count",
+  "access_denied_count",
+  "access_denied_ratio",
+  "unique_ips_count",
+  "new_ip_flag",
+  "off_hours_ratio",
+  "volume_ratio_to_baseline"
+]

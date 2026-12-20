@@ -1,0 +1,3 @@
+event_count,unique_events,error_rate,iam_write_count,root_event_count,console_login_count,failed_login_count,distinct_ips,distinct_users,mean_inter_event_sec
+95,12,0.86,3,0,2,24,6,3,1.8
+78,10,0.78,2,0,1,17,4,2,2.6

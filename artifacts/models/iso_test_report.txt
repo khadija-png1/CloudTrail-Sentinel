@@ -1,0 +1,12 @@
+              precision    recall  f1-score   support
+
+      NORMAL     0.9286    0.9630    0.9455        27
+     ATTAQUE     0.8750    0.7778    0.8235         9
+
+    accuracy                         0.9167        36
+   macro avg     0.9018    0.8704    0.8845        36
+weighted avg     0.9152    0.9167    0.9150        36
+
+Binary Confusion Matrix (rows=true, cols=pred) [NORMAL, ATTAQUE]:
+[[26  1]
+ [ 2  7]]

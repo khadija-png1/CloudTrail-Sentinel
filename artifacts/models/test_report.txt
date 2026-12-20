@@ -1,0 +1,17 @@
+              precision    recall  f1-score   support
+
+      NORMAL     1.0000    1.0000    1.0000        27
+        S1-A     1.0000    1.0000    1.0000         3
+        S1-B     1.0000    1.0000    1.0000         3
+        S1-C     1.0000    1.0000    1.0000         3
+
+    accuracy                         1.0000        36
+   macro avg     1.0000    1.0000    1.0000        36
+weighted avg     1.0000    1.0000    1.0000        36
+
+Confusion Matrix (rows=true, cols=pred):
+Labels: ['NORMAL', 'S1-A', 'S1-B', 'S1-C']
+[[27  0  0  0]
+ [ 0  3  0  0]
+ [ 0  0  3  0]
+ [ 0  0  0  3]]
