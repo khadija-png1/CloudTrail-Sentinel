@@ -1,0 +1,7 @@
+﻿identity,window_start,event_count,unique_events,error_rate,iam_write_count,root_event_count,console_login_count,failed_login_count,distinct_ips,distinct_users,mean_inter_event_sec
+test_1_normale,2026-12-21T10:00:00Z,16,8,0.05,0,0,1,0,1,1,22.0
+test_2_senario_1_2,2026-12-21T10:10:00Z,74,22,0.42,19,0,2,14,6,1,2.3
+test_3_senario_2_3,2026-12-21T10:20:00Z,110,16,0.68,14,0,1,48,9,1,1.1
+test_4_senario_1_3,2026-12-21T10:30:00Z,92,19,0.59,16,1,1,39,8,1,1.5
+test_5_senario_1_2_3,2026-12-21T10:40:00Z,145,28,0.82,25,1,3,62,12,1,0.7
+test_6_autre_senario,2026-12-21T10:50:00Z,19,7,0.06,1,0,1,1,2,1,16.0

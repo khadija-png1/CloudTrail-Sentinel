@@ -1,0 +1,8 @@
+﻿identity,window_start,event_count,unique_events,error_rate,iam_write_count,root_event_count,console_login_count,failed_login_count,distinct_ips,distinct_users,mean_inter_event_sec
+bouallaoui_khadija,2026-12-20T00:00:00+00:00,13,6,0.0769,0,0,0,1,2,1,18.4
+idriss_moumen,2026-12-19T10:00:00+00:00,18,9,0.0556,1,0,1,0,1,1,24.0
+el_arfaoui_taha,2026-12-19T11:00:00+00:00,15,8,0.0667,0,0,1,0,1,1,21.5
+arn:aws:iam::123456789012:user/svc-ci,2026-12-19T10:00:00Z,18,7,0.05,0,0,0,1,1,1,12.0
+arn:aws:iam::123456789012:user/dev-priv-esc,2026-12-19T10:10:00Z,74,22,0.42,19,0,2,14,6,1,2.3
+arn:aws:iam::123456789012:root,2026-12-19T10:20:00Z,12,6,0.25,4,1,1,2,3,1,9.0
+arn:aws:iam::123456789012:user/recon-scanner,2026-12-19T10:30:00Z,110,14,0.68,2,0,0,48,9,1,1.1

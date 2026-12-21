@@ -30,6 +30,7 @@ pip install -r requirements.txt
 #TERMINAL 1 API 
 python -m uvicorn src.cloudtrail_sentinel.api.main:app --host 127.0.0.1 --port 8000 --reload
 #TERMINAL 2 STREAMLIT
-python -m streamlit run src.cloudtrail_sentinel.ui.app.py --server.address 127.0.0.1 --server.port 8501
+python -m streamlit run src\cloudtrail_sentinel\ui\app.py --server.address 127.0.0.1 --server.port 8501
 #TESTS AUTO 
 python -m pytest -v
+#« À chaque prédiction sur /predict/windows, l'API écrit une trace JSONL immuable dans artifacts/audit_decisions.jsonl avec l'horodatage UTC, la version du modèle, la décision SOC et le SHA-256 des features. On a ainsi la traçabilité complète des décisions sans exposer de données brutes ni versionner les logs locaux. »   
